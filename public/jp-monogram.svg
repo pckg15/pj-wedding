@@ -1,0 +1,30 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="monogram-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="gold-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#f4d03f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d4af37;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Decorative outer circle -->
+  <circle cx="100" cy="100" r="95" fill="none" stroke="url(#gold-grad)" stroke-width="2" opacity="0.8"/>
+  
+  <!-- Inner circle -->
+  <circle cx="100" cy="100" r="85" fill="none" stroke="url(#gold-grad)" stroke-width="1" opacity="0.6"/>
+  
+  <!-- J text -->
+  <text x="70" y="120" font-family="'Great Vibes', 'Brush Script MT', cursive" font-size="72" font-weight="700" fill="url(#gold-grad)" text-anchor="middle" filter="url(#monogram-glow)">J</text>
+  
+  <!-- P text -->
+  <text x="130" y="120" font-family="'Great Vibes', 'Brush Script MT', cursive" font-size="72" font-weight="700" fill="url(#gold-grad)" text-anchor="middle" filter="url(#monogram-glow)">P</text>
+  
+  <!-- Decorative flourish -->
+  <path d="M 60 140 Q 100 145 140 140" stroke="url(#gold-grad)" stroke-width="1.5" fill="none" opacity="0.7"/>
+</svg>
