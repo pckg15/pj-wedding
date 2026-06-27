@@ -44,38 +44,45 @@ function ScratchCardCountdown({ timeLeft }) {
     };
 
     const scratch = (e) => {
-      if (!isDrawing) return;
+  if (!isDrawing) return;
 
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+  e.preventDefault();
 
-      // Clear scratch area
-      ctx.clearRect(x - 20, y - 20, 40, 40);
+  const rect = canvas.getBoundingClientRect();
 
-      // Check if enough scratched
-      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const data = imageData.data;
+  const point = e.touches ? e.touches[0] : e;
 
-      scratchedPixels = 0;
-      for (let i = 3; i < data.length; i += 4) {
-        if (data[i] === 0) {
-          scratchedPixels++;
-        }
-      }
+  const x = point.clientX - rect.left;
+  const y = point.clientY - rect.top;
 
-      if (scratchedPixels > revealThreshold) {
-        setScratched(true);
-        canvas.style.pointerEvents = "none";
-      }
-    };
+  // Bigger scratch brush for mobile
+  ctx.clearRect(x - 28, y - 28, 56, 56);
+
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const data = imageData.data;
+
+  scratchedPixels = 0;
+
+  for (let i = 3; i < data.length; i += 4) {
+    if (data[i] === 0) {
+      scratchedPixels++;
+    }
+  }
+
+  if (scratchedPixels > revealThreshold) {
+    setScratched(true);
+    canvas.style.pointerEvents = "none";
+  }
+};
 
     canvas.addEventListener("mousedown", startDrawing);
     canvas.addEventListener("mouseup", stopDrawing);
     canvas.addEventListener("mousemove", scratch);
     canvas.addEventListener("touchstart", startDrawing);
     canvas.addEventListener("touchend", stopDrawing);
-    canvas.addEventListener("touchmove", scratch);
+    canvas.addEventListener("touchmove", scratch, {
+  passive: false,
+});
 
     return () => {
       canvas.removeEventListener("mousedown", startDrawing);
